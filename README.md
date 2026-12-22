@@ -15,18 +15,61 @@ Wait, can an iPad just become a second GPU? Not really. Windows games dont autom
 
 ## Lets run the PC part
 
-1. Make sure Python 3 is installed.
-2. Download this repo and unzip it.
-3. Open PowerShell inside the project folder.
-4. Run this:
+First time setup? No worries. The PC needs Python installed before it can run the host.
 
-   ```powershell
-   py windows/gallore_host.py
-   ```
+### 1. Download Python
 
-5. The dashboard should pop up in your browser at `http://127.0.0.1:47822`.
+Go to the official [Python for Windows download page](https://www.python.org/downloads/windows/) and download the Python installer / install manager.
+
+### 2. Install it
+
+- Open the file you downloaded.
+- Follow the install screen and choose **Install**.
+- If the installer shows an option to add Python to PATH, turn it on.
+- Wait for it to finish.
+
+### 3. Re-open PowerShell
+
+Close the old PowerShell window. Open the project folder in File Explorer, click the address bar, type `powershell`, and press Enter.
+
+### 4. Check that Python works
+
+Paste this and press Enter:
+
+```powershell
+python --version
+```
+
+If that command doesnt work, try:
+
+```powershell
+py --version
+```
+
+At least one should show a Python version. If neither works, Python may not have finished installing or the terminal may need to be reopened.
+
+### 5. Start Gallore
+
+Use whichever command worked above:
+
+```powershell
+python windows/gallore_host.py
+```
+
+or:
+
+```powershell
+py windows/gallore_host.py
+```
+
+The dashboard should pop up in your browser at `http://127.0.0.1:47822`.
+
 6. The terminal will show the PC's local IP adress. The iPad app needs that adress to connect.
 7. Keep both devices on the same Wi-Fi.
+
+### Visual setup guide
+
+![Project Gallore Python setup guide](docs/python-setup.svg)
 
 If Windows asks about the firewall, only allow Python on your private network. Dont expose this test server to the public internet.
 
