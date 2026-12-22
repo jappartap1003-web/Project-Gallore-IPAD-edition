@@ -1,4 +1,4 @@
-""""Project Gallore: Windows Wi-Fi host and live dashboard."""
+"""Project Gallore: Windows Wi-Fi host and live dashboard."""
 
 from __future__ import annotations
 
@@ -58,7 +58,7 @@ def receive_json_line(connection: socket.socket) -> dict[str, Any]:
         chunk = connection.recv(4096)
         if not chunk:
             raise ConnectionError("The iPad disconnected before replying.")
-        newline = chunk.find(b"\\n")
+        newline = chunk.find(b"\n")
         data.extend(chunk if newline < 0 else chunk[:newline])
         if newline >= 0:
             break
@@ -119,8 +119,8 @@ def start_dashboard() -> None:
 
 
 def main() -> None:
-    print("\\nProject Gallore — Windows host")
-    print("Wi-Fi prototype task test. This does not accelerate games.\\n")
+    print("\nProject Gallore — Windows host")
+    print("Wi-Fi prototype task test. This does not accelerate games.\n")
     start_dashboard()
 
     addresses = local_addresses()
@@ -131,7 +131,7 @@ def main() -> None:
     else:
         print("Couldn't detect a local IP. Check Windows network settings.")
 
-    print(f"\\nWaiting for the iPad on port {PORT}... (Ctrl+C to stop)", flush=True)
+    print(f"\nWaiting for the iPad on port {PORT}... (Ctrl+C to stop)", flush=True)
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
         server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         server.bind((HOST, PORT))
@@ -145,7 +145,7 @@ def main() -> None:
                     STATE["connected"] = True
                 log(f"iPad connected: {address[0]}")
                 task = {"type": "hash_batch", "count": HASH_COUNT}
-                connection.sendall((json.dumps(task) + "\\n").encode())
+                connection.sendall((json.dumps(task) + "\n").encode())
 
                 started = time.perf_counter()
                 try:
@@ -194,5 +194,4 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\\nGallore host stopped.")
-"
+        print("\nGallore host stopped.")
